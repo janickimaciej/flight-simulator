@@ -10,12 +10,12 @@ int main(int argc, char** argv)
 	CommandLineArgs args{};
 	if (!CommandLineArgs::parse(argc, argv, args))
 	{
-		return toInt(ExitCode::badArgs);
+		return static_cast<int>(ExitCode::badArgs);
 	}
 
 	ExitSignal exitSignal{};
 	RenderingThread renderingThread{exitSignal};
 	renderingThread.run(args);
 
-	return toInt(exitSignal.getExitCode());
+	return static_cast<int>(exitSignal.getExitCode());
 }

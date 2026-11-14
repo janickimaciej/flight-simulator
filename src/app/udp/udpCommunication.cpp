@@ -51,12 +51,12 @@ namespace App
 	bool UDPCommunication::receiveInitResFrame(Physics::Timestamp& sendTimestamp,
 		Physics::Timestamp& receiveTimestamp, Physics::Timestamp& serverTimestamp, int& playerId)
 	{
-		static constexpr std::chrono::seconds timeout(10);
+		static constexpr std::chrono::seconds timeout{10};
 		return receiveFrameWithTimeout(
 			[&sendTimestamp, &receiveTimestamp, &serverTimestamp, &playerId]
 			(std::vector<std::uint8_t> buffer, std::size_t receivedSize)
 			{
-				if (buffer[0] == toUInt8(UDPFrameType::initRes))
+				if (buffer[0] == static_cast<std::uint8_t>(UDPFrameType::initRes))
 				{
 					receiveTimestamp = Physics::Timestamp::systemNow();
 					std::vector<std::uint8_t> receivedBuffer(buffer.begin(),
@@ -74,13 +74,13 @@ namespace App
 	bool UDPCommunication::receiveStateFrameWithOwnInfo(Physics::SimulationStep& simulationStep,
 		std::unordered_map<int, Physics::PlayerInfo>& playerInfos, int ownId)
 	{
-		static constexpr std::chrono::seconds timeout(10);
+		static constexpr std::chrono::seconds timeout{10};
 		return receiveFrameWithTimeout
 		(
 			[&simulationStep, &playerInfos, ownId]
 			(std::vector<std::uint8_t> buffer, std::size_t receivedSize)
 			{
-				if (buffer[0] == toUInt8(UDPFrameType::state))
+				if (buffer[0] == static_cast<std::uint8_t>(UDPFrameType::state))
 				{
 					std::vector<std::uint8_t> receivedBuffer(buffer.begin(),
 						buffer.begin() + static_cast<int>(receivedSize));
@@ -103,14 +103,14 @@ namespace App
 		Physics::PlayerInput& playerInput,
 		std::unordered_map<int, Physics::PlayerInfo>& playerInfos, int ownId)
 	{
-		static constexpr std::chrono::seconds timeout(10);
+		static constexpr std::chrono::seconds timeout{10};
 		return receiveFrameWithTimeout
 		(
 			[&sendTimestamp, &receiveTimestamp, &serverTimestamp, &udpFrameType, &simulationStep,
 			&playerId, &playerInput, &playerInfos, ownId]
 			(std::vector<std::uint8_t> buffer, std::size_t receivedSize)
 			{
-				if (buffer[0] == toUInt8(UDPFrameType::control))
+				if (buffer[0] == static_cast<std::uint8_t>(UDPFrameType::control))
 				{
 					receiveTimestamp = Physics::Timestamp::systemNow();
 					udpFrameType = UDPFrameType::control;
@@ -120,7 +120,7 @@ namespace App
 						serverTimestamp, simulationStep, playerId, playerInput);
 					return true;
 				}
-				else if (buffer[0] == toUInt8(UDPFrameType::state))
+				else if (buffer[0] == static_cast<std::uint8_t>(UDPFrameType::state))
 				{
 					udpFrameType = UDPFrameType::state;
 					std::vector<std::uint8_t> receivedBuffer(buffer.begin(),

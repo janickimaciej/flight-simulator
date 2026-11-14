@@ -9,6 +9,4 @@ namespace App
 		failedToConnect,
 		connectionLost
 	};
-
-	int toInt(ExitCode exitCode);
 }

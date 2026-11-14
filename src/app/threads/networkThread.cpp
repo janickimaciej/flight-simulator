@@ -5,6 +5,7 @@
 #include "app/udp/udpFrameType.hpp"
 #include "physics/airplaneDefinitions.hpp"
 
+#include <cstddef>
 #include <utility>
 
 namespace App
@@ -125,7 +126,8 @@ namespace App
 
 		Physics::PlayerInfo ownInfo{};
 
-		ownInfo.state.hp = Physics::airplaneDefinitions[toSizeT(airplaneType)].initialHP;
+		ownInfo.state.hp =
+			Physics::airplaneDefinitions[static_cast<std::size_t>(airplaneType)].initialHP;
 		ownInfo.state.state = m_spawner.spawn(airplaneType);
 		ownInfo.state.airplaneType = airplaneType;
 

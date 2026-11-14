@@ -20,6 +20,4 @@ namespace App
 		clientNetworkThreadPort,
 		clientPhysicsThreadPort
 	};
-
-	std::size_t toSizeT(CommandLineArg commandLineArg);
 }

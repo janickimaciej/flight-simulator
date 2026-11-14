@@ -11,6 +11,7 @@
 
 #include <glm/glm.hpp>
 
+#include <cstddef>
 #include <string>
 
 namespace Graphics
@@ -114,7 +115,7 @@ namespace Graphics
 		m_leftAileron->mirrorX();
 
 		static constexpr glm::vec3 nosePos = -Common::airplaneCentersOfMass[
-			Common::toSizeT(Common::AirplaneType::jw1)];
+			static_cast<std::size_t>(Common::AirplaneType::jw1)];
 		m_cone->setPos(nosePos);
 		m_gun->setPos(nosePos);
 		m_cockpit->setPos(nosePos);

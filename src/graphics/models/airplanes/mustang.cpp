@@ -12,6 +12,7 @@
 
 #include <glm/glm.hpp>
 
+#include <cstddef>
 #include <string>
 
 namespace Graphics
@@ -71,7 +72,7 @@ namespace Graphics
 		static constexpr float lightsPosZ = 2.938f;
 
 		static constexpr glm::vec3 nosePos = -Common::airplaneCentersOfMass[
-			Common::toSizeT(Common::AirplaneType::mustang)];
+			static_cast<std::size_t>(Common::AirplaneType::mustang)];
 		m_cap->setPos(nosePos);
 		m_propeller->setPos(nosePos);
 		m_body->setPos(nosePos);

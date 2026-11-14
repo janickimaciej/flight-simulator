@@ -20,9 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\app\exitSignal.cpp" />
-    <ClCompile Include="core\app\udp\udpFrameType.cpp" />
     <ClCompile Include="core\app\udp\udpSerializer.cpp" />
-    <ClCompile Include="core\common\airplaneType.cpp" />
     <ClCompile Include="core\common\terrains\constant.cpp" />
     <ClCompile Include="core\common\terrains\hill.cpp" />
     <ClCompile Include="core\common\state.cpp" />
@@ -58,12 +56,10 @@
     <ClCompile Include="core\physics\simulationStep.cpp" />
     <ClCompile Include="dep\glad.c" />
     <ClCompile Include="dep\stb_image.cpp" />
-    <ClCompile Include="src\app\commandLineArg.cpp" />
     <ClCompile Include="src\app\commandLineArgs.cpp" />
     <ClCompile Include="src\app\controllers\controller.cpp" />
     <ClCompile Include="src\app\controllers\gamepad.cpp" />
     <ClCompile Include="src\app\controllers\keyboard.cpp" />
-    <ClCompile Include="src\app\exitCode.cpp" />
     <ClCompile Include="src\app\threads\networkThread.cpp" />
     <ClCompile Include="src\app\threads\physicsThread.cpp" />
     <ClCompile Include="src\app\threads\renderingThread.cpp" />

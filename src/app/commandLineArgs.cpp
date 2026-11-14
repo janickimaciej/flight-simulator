@@ -18,7 +18,7 @@ namespace App
 			return false;
 		}
 
-		int gameModeIndex = std::stoi(argv[toSizeT(CommandLineArg::gameMode)]);
+		int gameModeIndex = std::stoi(argv[static_cast<std::size_t>(CommandLineArg::gameMode)]);
 		if (gameModeIndex < 0 || gameModeIndex >= gameModeCount)
 		{
 			return false;
@@ -32,21 +32,22 @@ namespace App
 		}
 
 		int controllerTypeIndex =
-			std::stoi(argv[toSizeT(CommandLineArg::controllerType)]);
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::controllerType)]);
 		if (controllerTypeIndex < 0 || controllerTypeIndex >= controllerTypeCount)
 		{
 			return false;
 		}
 		args.controllerType = static_cast<ControllerType>(controllerTypeIndex);
 
-		int airplaneTypeIndex = std::stoi(argv[toSizeT(CommandLineArg::airplaneType)]);
+		int airplaneTypeIndex =
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::airplaneType)]);
 		if (airplaneTypeIndex < 0 || airplaneTypeIndex >= Common::airplaneTypeCount)
 		{
 			return false;
 		}
 		args.airplaneType = static_cast<Common::AirplaneType>(airplaneTypeIndex);
 
-		int mapIndex = std::stoi(argv[toSizeT(CommandLineArg::map)]);
+		int mapIndex = std::stoi(argv[static_cast<std::size_t>(CommandLineArg::map)]);
 		if (mapIndex < 0 || mapIndex >= Common::mapCount)
 		{
 			return false;
@@ -58,7 +59,7 @@ namespace App
 			return true;
 		}
 
-		args.serverIPAddress = argv[toSizeT(CommandLineArg::serverIPAddress)];
+		args.serverIPAddress = argv[static_cast<std::size_t>(CommandLineArg::serverIPAddress)];
 		if (!isValidIPAddress(args.serverIPAddress))
 		{
 			return false;
@@ -68,7 +69,7 @@ namespace App
 		static constexpr int maxPortValue = 1 << 16;
 
 		args.serverNetworkThreadPort =
-			std::stoi(argv[toSizeT(CommandLineArg::serverNetworkThreadPort)]);
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::serverNetworkThreadPort)]);
 		if (args.serverNetworkThreadPort < minPortValue ||
 			args.serverNetworkThreadPort >= maxPortValue)
 		{
@@ -76,7 +77,7 @@ namespace App
 		}
 
 		args.serverPhysicsThreadPort =
-			std::stoi(argv[toSizeT(CommandLineArg::serverPhysicsThreadPort)]);
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::serverPhysicsThreadPort)]);
 		if (args.serverPhysicsThreadPort < minPortValue ||
 			args.serverPhysicsThreadPort >= maxPortValue)
 		{
@@ -84,7 +85,7 @@ namespace App
 		}
 
 		args.clientNetworkThreadPort =
-			std::stoi(argv[toSizeT(CommandLineArg::clientNetworkThreadPort)]);
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::clientNetworkThreadPort)]);
 		if (args.clientNetworkThreadPort < minPortValue ||
 			args.clientNetworkThreadPort >= maxPortValue)
 		{
@@ -92,7 +93,7 @@ namespace App
 		}
 
 		args.clientPhysicsThreadPort =
-			std::stoi(argv[toSizeT(CommandLineArg::clientPhysicsThreadPort)]);
+			std::stoi(argv[static_cast<std::size_t>(CommandLineArg::clientPhysicsThreadPort)]);
 		if (args.clientPhysicsThreadPort < minPortValue ||
 			args.clientPhysicsThreadPort >= maxPortValue)
 		{
