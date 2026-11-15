@@ -44,7 +44,6 @@ namespace App
 		{
 			if (!startMultiplayer(airplaneType, map))
 			{
-				m_exitSignal.exit(ExitCode::failedToConnect);
 				return;
 			}
 		}
@@ -94,12 +93,10 @@ namespace App
 			m_exitSignal.exit(ExitCode::failedToConnect);
 			return false;
 		}
+		m_simulationClock.initializeOffset(sendTimestamp, receiveTimestamp, serverTimestamp);
+		m_simulationBuffer = std::make_unique<Physics::SimulationBuffer>(m_ownId, map);
 
 		m_udpCommunication->sendKeepaliveFrames();
-
-		m_simulationClock.initializeOffset(sendTimestamp, receiveTimestamp, serverTimestamp);
-
-		m_simulationBuffer = std::make_unique<Physics::SimulationBuffer>(m_ownId, map);
 
 		Physics::SimulationStep initialSimulationStep{};
 		std::unordered_map<int, Physics::PlayerInfo> playerInfos{};
@@ -109,10 +106,7 @@ namespace App
 			m_exitSignal.exit(ExitCode::failedToConnect);
 			return false;
 		}
-		m_simulationBuffer->writeStateFrame(initialSimulationStep, playerInfos);
-		m_frameCutoff = initialSimulationStep;
-
-		m_notification.setNotification(initialSimulationStep, true);
+		handleStateFrame(initialSimulationStep, playerInfos);
 
 		return true;
 	}
