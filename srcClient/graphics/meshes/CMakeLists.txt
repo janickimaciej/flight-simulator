@@ -1,0 +1,9 @@
+target_sources(client
+    PRIVATE
+        bulletGenerator.cpp
+        mesh.cpp
+        meshGenerator.cpp
+        objParser.cpp
+        quadGenerator.cpp
+        terrainGenerator.cpp
+)

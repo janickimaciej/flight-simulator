@@ -1,0 +1,19 @@
+target_sources(core
+    PRIVATE
+        atmosphere.cpp
+        dayNightCycle.cpp
+        flightCtrl.cpp
+        notification.cpp
+        scene.cpp
+        simulationBuffer.cpp
+        simulationBufferElement.cpp
+        simulationClock.cpp
+        simulationStep.cpp
+        spawner.cpp
+        timestamp.cpp
+)
+
+add_subdirectory(airplaneParams)
+add_subdirectory(collisions)
+add_subdirectory(modelDynamics)
+add_subdirectory(models)

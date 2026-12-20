@@ -1,7 +1,3 @@
-/.vs/
-*.user
-/x64/
-*.exe
-
-/dep/
+/build/
 /res/
+/vcpkg_installed/

@@ -1,0 +1,23 @@
+target_sources(client
+    PRIVATE
+        dayNightCycle.cpp
+        hud.cpp
+        material.cpp
+        path.cpp
+        renderingBuffer.cpp
+        scene.cpp
+        screenQuad.cpp
+        shaderProgram.cpp
+        shaderPrograms.cpp
+        texture.cpp
+        time.cpp
+        worldShading.cpp
+)
+
+add_subdirectory(cameras)
+add_subdirectory(framebuffers)
+add_subdirectory(lights)
+add_subdirectory(maps)
+add_subdirectory(meshes)
+add_subdirectory(models)
+add_subdirectory(submodels)

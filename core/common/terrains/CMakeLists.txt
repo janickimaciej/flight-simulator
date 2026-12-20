@@ -1,0 +1,13 @@
+target_sources(core
+    PRIVATE
+        constant.cpp
+        hill.cpp
+        maps.cpp
+        noise.cpp
+        operators.cpp
+        plateau.cpp
+        product.cpp
+        sum.cpp
+        waveX.cpp
+        waveZ.cpp
+)

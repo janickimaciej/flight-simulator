@@ -1,0 +1,10 @@
+{
+    "dependencies": [
+        "asio",
+        "bitsery",
+        "glad",
+        "glfw3",
+        "glm",
+        "stb"
+    ]
+}

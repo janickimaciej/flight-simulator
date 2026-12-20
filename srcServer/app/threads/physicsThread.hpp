@@ -1,0 +1,40 @@
+#pragma once
+
+#include "app/exitSignal.hpp"
+#include "app/playerManager.hpp"
+#include "app/udp/udpCommunication.hpp"
+#include "physics/notification.hpp"
+#include "physics/simulationBuffer.hpp"
+#include "physics/simulationClock.hpp"
+#include "physics/simulationStep.hpp"
+
+#include <thread>
+
+namespace App
+{
+	class PhysicsThread
+	{
+	public:
+		PhysicsThread(ExitSignal& exitSignal, const Physics::SimulationClock& simulationClock,
+			Physics::SimulationBuffer& simulationBuffer, Physics::Notification& notification,
+			UDPCommunication& udpCommunication, PlayerManager& playerManager);
+
+		void join();
+
+	private:
+		std::thread m_thread;
+		ExitSignal& m_exitSignal;
+
+		const Physics::SimulationClock& m_simulationClock;
+		Physics::SimulationBuffer& m_simulationBuffer;
+		Physics::Notification& m_notification;
+
+		UDPCommunication& m_udpCommunication;
+
+		PlayerManager& m_playerManager;
+
+		void run();
+		void mainLoop(const Physics::SimulationStep& initialSimulationStep);
+		void sleepIfFuture(const Physics::SimulationStep& simulationStep);
+	};
+}
